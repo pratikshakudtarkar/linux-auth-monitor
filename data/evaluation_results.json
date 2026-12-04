@@ -1,6 +1,6 @@
 {
   "benchmark_type": "synthetic_rule_behaviour",
-  "created_at_utc": "2026-12-04T05:17:03.586690+00:00",
+  "created_at_utc": "2026-12-04T05:34:32.724712+00:00",
   "warning": "Synthetic scenarios only. Results do not represent real-world security detection accuracy.",
   "rules": {
     "brute_force": {
