@@ -1,0 +1,217 @@
+{
+  "benchmark_type": "synthetic_rule_behaviour",
+  "created_at_utc": "2026-12-04T05:17:03.586690+00:00",
+  "warning": "Synthetic scenarios only. Results do not represent real-world security detection accuracy.",
+  "rules": {
+    "brute_force": {
+      "metrics": {
+        "TP": 2,
+        "FP": 0,
+        "TN": 2,
+        "FN": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0
+      },
+      "scenarios": [
+        {
+          "label": "attack",
+          "description": "five failures within five minutes",
+          "expected_detection": true,
+          "actual_detection": true,
+          "passed": true
+        },
+        {
+          "label": "attack",
+          "description": "five rapid failures",
+          "expected_detection": true,
+          "actual_detection": true,
+          "passed": true
+        },
+        {
+          "label": "benign",
+          "description": "four failures only",
+          "expected_detection": false,
+          "actual_detection": false,
+          "passed": true
+        },
+        {
+          "label": "benign",
+          "description": "attempts spread beyond window",
+          "expected_detection": false,
+          "actual_detection": false,
+          "passed": true
+        }
+      ]
+    },
+    "password_spraying": {
+      "metrics": {
+        "TP": 2,
+        "FP": 0,
+        "TN": 2,
+        "FN": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0
+      },
+      "scenarios": [
+        {
+          "label": "attack",
+          "description": "five distinct usernames",
+          "expected_detection": true,
+          "actual_detection": true,
+          "passed": true
+        },
+        {
+          "label": "attack",
+          "description": "another five distinct usernames",
+          "expected_detection": true,
+          "actual_detection": true,
+          "passed": true
+        },
+        {
+          "label": "benign",
+          "description": "four distinct usernames",
+          "expected_detection": false,
+          "actual_detection": false,
+          "passed": true
+        },
+        {
+          "label": "benign",
+          "description": "repeated attempts for one username",
+          "expected_detection": false,
+          "actual_detection": false,
+          "passed": true
+        }
+      ]
+    },
+    "new_source_ip": {
+      "metrics": {
+        "TP": 2,
+        "FP": 0,
+        "TN": 2,
+        "FN": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0
+      },
+      "scenarios": [
+        {
+          "label": "attack",
+          "description": "first observed source IP",
+          "expected_detection": true,
+          "actual_detection": true,
+          "passed": true
+        },
+        {
+          "label": "attack",
+          "description": "another unseen source IP",
+          "expected_detection": true,
+          "actual_detection": true,
+          "passed": true
+        },
+        {
+          "label": "benign",
+          "description": "previously known source IP",
+          "expected_detection": false,
+          "actual_detection": false,
+          "passed": true
+        },
+        {
+          "label": "benign",
+          "description": "another known source IP",
+          "expected_detection": false,
+          "actual_detection": false,
+          "passed": true
+        }
+      ]
+    },
+    "odd_hour": {
+      "metrics": {
+        "TP": 2,
+        "FP": 0,
+        "TN": 2,
+        "FN": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0
+      },
+      "scenarios": [
+        {
+          "label": "attack",
+          "description": "22:30 IST login",
+          "expected_detection": true,
+          "actual_detection": true,
+          "passed": true
+        },
+        {
+          "label": "attack",
+          "description": "early morning IST login",
+          "expected_detection": true,
+          "actual_detection": true,
+          "passed": true
+        },
+        {
+          "label": "benign",
+          "description": "10:30 IST login",
+          "expected_detection": false,
+          "actual_detection": false,
+          "passed": true
+        },
+        {
+          "label": "benign",
+          "description": "15:00 IST login",
+          "expected_detection": false,
+          "actual_detection": false,
+          "passed": true
+        }
+      ]
+    },
+    "success_after_failures": {
+      "metrics": {
+        "TP": 2,
+        "FP": 0,
+        "TN": 2,
+        "FN": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positive_rate": 0.0
+      },
+      "scenarios": [
+        {
+          "label": "attack",
+          "description": "three failures followed by success",
+          "expected_detection": true,
+          "actual_detection": true,
+          "passed": true
+        },
+        {
+          "label": "attack",
+          "description": "four failures followed by success",
+          "expected_detection": true,
+          "actual_detection": true,
+          "passed": true
+        },
+        {
+          "label": "benign",
+          "description": "only two failures before success",
+          "expected_detection": false,
+          "actual_detection": false,
+          "passed": true
+        },
+        {
+          "label": "benign",
+          "description": "failures outside ten-minute window",
+          "expected_detection": false,
+          "actual_detection": false,
+          "passed": true
+        }
+      ]
+    }
+  },
+  "summary": {
+    "total_scenarios": 20,
+    "passed": 20,
+    "failed": 0
+  }
+}
